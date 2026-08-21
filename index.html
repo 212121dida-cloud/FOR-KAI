@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Kaira, dari Roihan</title>
+    <!-- Memuat Tailwind CSS untuk styling responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat Font Google untuk tipografi yang romantis -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Mengatur font default */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+            min-height: 100vh;
+            overflow-x: hidden; /* Mencegah scroll horizontal */
+        }
+
+        /* Font khusus untuk teks romantis */
+        .font-romantic {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Animasi berdetak untuk hati */
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.3); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.3); }
+            70% { transform: scale(1); }
+        }
+
+        .heart-beat {
+            animation: heartbeat 1.5s infinite;
+        }
+
+        /* Animasi mengambang untuk elemen-elemen di latar belakang */
+        @keyframes floating {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; border-radius: 0; }
+            100% { transform: translateY(-1000px) rotate(720deg); opacity: 0; border-radius: 50%; }
+        }
+
+        /* Gaya untuk elemen hati yang mengambang di latar belakang */
+        .floating-heart {
+            position: absolute;
+            bottom: -150px;
+            background-color: rgba(255, 105, 180, 0.5); /* Pink cerah transparan */
+            width: 20px;
+            height: 20px;
+            animation: floating 15s infinite ease-in;
+            z-index: 0;
+            clip-path: polygon(50% 15%, 61% 0, 83% 0, 100% 22%, 100% 45%, 50% 100%, 0 45%, 0 22%, 17% 0, 39% 0);
+        }
+
+        /* Mengatur delay yang berbeda untuk setiap hati agar terlihat natural */
+        .floating-heart:nth-child(1) { left: 10%; animation-duration: 18s; animation-delay: 2s; width: 30px; height: 30px; }
+        .floating-heart:nth-child(2) { left: 20%; animation-duration: 20s; animation-delay: 4s; width: 25px; height: 25px; }
+        .floating-heart:nth-child(3) { left: 25%; animation-duration: 22s; animation-delay: 0s; width: 15px; height: 15px; }
+        .floating-heart:nth-child(4) { left: 40%; animation-duration: 15s; animation-delay: 2s; width: 40px; height: 40px; }
+        .floating-heart:nth-child(5) { left: 50%; animation-duration: 17s; animation-delay: 6s; width: 20px; height: 20px; }
+        .floating-heart:nth-child(6) { left: 60%; animation-duration: 19s; animation-delay: 3s; width: 35px; height: 35px; }
+        .floating-heart:nth-child(7) { left: 70%; animation-duration: 21s; animation-delay: 8s; width: 25px; height: 25px; }
+        .floating-heart:nth-child(8) { left: 80%; animation-duration: 16s; animation-delay: 1s; width: 15px; height: 15px; }
+        .floating-heart:nth-child(9) { left: 90%; animation-duration: 14s; animation-delay: 5s; width: 30px; height: 30px; }
+        .floating-heart:nth-child(10) { left: 15%; animation-duration: 23s; animation-delay: 7s; width: 20px; height: 20px; }
+
+        /* Animasi fade in untuk konten utama */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+            will-change: opacity, visibility;
+        }
+
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Container utama untuk memastikan konten berada di atas elemen latar belakang */
+        .content-container {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Tombol yang merespons sentuhan */
+        .interactive-btn {
+            transition: all 0.3s ease;
+        }
+        .interactive-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px -3px rgba(255, 105, 180, 0.4), 0 4px 6px -2px rgba(255, 105, 180, 0.2);
+        }
+        .interactive-btn:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body class="text-gray-800 flex flex-col min-h-screen relative overflow-hidden">
+
+    <!-- Elemen-elemen hati yang mengambang di latar belakang -->
+    <div class="floating-heart"></div>
+    <div class="floating-heart"></div>
+    <div class="floating-heart"></div>
+    <div class="floating-heart"></div>
+    <div class="floating-heart"></div>
+    <div class="floating-heart"></div>
+    <div class="floating-heart"></div>
+    <div class="floating-heart"></div>
+    <div class="floating-heart"></div>
+    <div class="floating-heart"></div>
+
+    <!-- Konten Utama -->
+    <main class="content-container flex-grow flex flex-col items-center justify-center p-6 text-center">
+        
+        <!-- Bagian Pembuka (Selalu terlihat) -->
+        <div class="max-w-2xl w-full bg-white/80 backdrop-blur-sm rounded-3xl p-8 md:p-12 shadow-2xl border border-pink-200 mb-12 transform transition-all hover:-translate-y-1 duration-500">
+            <h1 class="text-5xl md:text-6xl font-romantic text-pink-600 mb-6 drop-shadow-sm">Teruntuk Kaira,</h1>
+            
+            <div class="flex justify-center mb-6">
+                <!-- SVG Hati Berdetak -->
+                <svg class="heart-beat w-20 h-20 text-red-500 drop-shadow-lg" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"></path>
+                </svg>
+            </div>
+            
+            <p class="text-lg md:text-xl text-gray-700 leading-relaxed mb-8">
+                Mungkin kata-kata tak akan pernah cukup untuk menggambarkan betapa besar perasaanku padamu. 
+                Tapi izinkan halaman kecil ini menjadi saksi dari seberapa dalamnya cinta Roihan untuk seorang Kaira.
+            </p>
+
+            <button id="revealBtn" class="interactive-btn bg-gradient-to-r from-pink-500 to-rose-400 text-white font-medium py-3 px-8 rounded-full text-lg shadow-lg">
+                Klik untuk melihat isi hatiku
+            </button>
+        </div>
+
+        <!-- Pesan-pesan yang akan muncul setelah tombol diklik -->
+        <div id="hiddenMessages" class="w-full max-w-3xl hidden flex-col gap-8 pb-20">
+            
+            <!-- Pesan 1 -->
+            <div class="fade-in-section bg-white/90 backdrop-blur-md rounded-2xl p-6 md:p-8 shadow-xl border-l-4 border-pink-400">
+                <h2 class="text-2xl font-romantic text-pink-600 mb-3">Lebih dari Sekedar Kata...</h2>
+                <p class="text-gray-700 text-lg">
+                    Cintaku padamu bukanlah sesuatu yang bisa diukur. Ia seperti langit yang tak berujung, 
+                    selalu ada, luas, dan memberikan ketenangan. Setiap kali melihat senyummu, rasanya duniaku menjadi lebih terang.
+                </p>
+            </div>
+
+            <!-- Pesan 2 -->
+            <div class="fade-in-section bg-white/90 backdrop-blur-md rounded-2xl p-6 md:p-8 shadow-xl border-r-4 border-rose-400 text-right">
+                <h2 class="text-2xl font-romantic text-rose-600 mb-3">Dalam Setiap Doa...</h2>
+                <p class="text-gray-700 text-lg">
+                    Namamu adalah hal yang paling sering kusebut dalam diam. Aku tidak hanya mencintaimu untuk saat ini, 
+                    tapi aku berharap bisa terus menjagamu, membuatmu bahagia, dan menua bersamamu.
+                </p>
+            </div>
+
+            <!-- Pesan 3: Metafora Kuantitatif -->
+            <div class="fade-in-section bg-white/90 backdrop-blur-md rounded-2xl p-6 md:p-8 shadow-xl border-t-4 border-red-400">
+                <h2 class="text-2xl font-romantic text-red-500 mb-4 text-center">Seberapa besar tepatnya?</h2>
+                <div class="flex flex-col md:flex-row items-center justify-center gap-6">
+                    <div class="w-24 h-24 rounded-full bg-pink-100 flex items-center justify-center shadow-inner">
+                        <span class="text-3xl">🌌</span>
+                    </div>
+                    <p class="text-gray-700 text-lg flex-1 text-center md:text-left">
+                        Jika cinta bisa dihitung, maka jumlahnya akan melebihi bintang di galaksi. 
+                        Bahkan alam semesta ini mungkin terlalu sempit untuk menampung perasaanku padamu, Kaira.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Penutup -->
+            <div class="fade-in-section mt-8 text-center">
+                <h3 class="text-3xl md:text-4xl font-romantic text-pink-600 mb-2">Aku Mencintaimu, Kaira.</h3>
+                <p class="text-gray-600 text-lg italic">Selalu, Roihan.</p>
+                
+                <!-- Animasi beberapa hati kecil di akhir -->
+                <div class="flex justify-center gap-3 mt-4">
+                    <svg class="w-6 h-6 text-pink-400 animate-bounce" style="animation-delay: 0s;" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"></path></svg>
+                    <svg class="w-8 h-8 text-rose-500 animate-bounce" style="animation-delay: 0.2s;" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"></path></svg>
+                    <svg class="w-6 h-6 text-pink-400 animate-bounce" style="animation-delay: 0.4s;" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"></path></svg>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Logika JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const revealBtn = document.getElementById('revealBtn');
+            const hiddenMessages = document.getElementById('hiddenMessages');
+            
+            // Logika untuk menampilkan pesan rahasia
+            revealBtn.addEventListener('click', () => {
+                // Sembunyikan tombol
+                revealBtn.style.display = 'none';
+                
+                // Tampilkan container pesan
+                hiddenMessages.classList.remove('hidden');
+                hiddenMessages.classList.add('flex');
+                
+                // Setel ulang pengamat Intersection Observer untuk elemen baru yang terlihat
+                setupIntersectionObserver();
+                
+                // Scroll perlahan ke bawah
+                window.scrollBy({
+                    top: window.innerHeight / 2,
+                    behavior: 'smooth'
+                });
+            });
+
+            // Logika untuk Intersection Observer (Animasi Fade In saat di-scroll)
+            function setupIntersectionObserver() {
+                const observerOptions = {
+                    root: null,
+                    rootMargin: '0px',
+                    threshold: 0.1 // Berapa banyak bagian elemen yang harus terlihat sebelum memicu animasi (10%)
+                };
+
+                const observer = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            // Tambahkan class is-visible ketika elemen masuk viewport
+                            entry.target.classList.add('is-visible');
+                            // Opsional: Berhenti mengamati setelah animasi selesai
+                            // observer.unobserve(entry.target);
+                        }
+                    });
+                }, observerOptions);
+
+                // Amati semua elemen dengan class fade-in-section
+                const fadeElements = document.querySelectorAll('.fade-in-section');
+                fadeElements.forEach(el => {
+                    observer.observe(el);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
